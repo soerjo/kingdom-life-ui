@@ -379,3 +379,14 @@ Unified decisions: primary = forest green (buttons), accent lime token (badges/a
 - [x] **Fase B. Multi-Select & Command (`search-multi-select.tsx`, `command.tsx`)** — Command input updated to h-10 with standard input border/bg; selected values rendered as removable `ChipToken` pills inside `SearchMultiSelect`; filterable popover includes "Select all" and "Clear all" footer action buttons; empty state styled with `SearchX` icon; Command item selected state enhanced with `bg-accent` / check indicator styles.
 - [x] **Fase C. Verification & Call Sites** — all call sites verified and working; `bun run lint` (0/0), `bunx tsc --noEmit`, `bun run test` (6/6), and `bun run build` (31 routes) all pass successfully.
 <!-- END:select-combobox-upgrade -->
+
+## Spec-Driven Development (OpenSpec)
+
+This repo uses **OpenSpec** (`@fission-ai/openspec`, schema `spec-driven`); skills are installed project-scope for Hermes + OpenCode (`.agents/skills/`, `.hermes/skills/` — Hermes requires `hermes skills trust` for this repo).
+
+Workflow: `/openspec-explore` (optional) → `/openspec-propose <change>` → review artifacts → `/openspec-apply-change` → verify against acceptance criteria → `/openspec-archive-change`.
+
+- Project context & rules: `openspec/config.yaml` (stack, product surface vs template residue, gates, traps).
+- Current-behavior baseline: `openspec/specs/kingdom-life-site/spec.md` (brownfield freeze, 2026-12-07). New behavior = new change under `openspec/changes/<name>/` (proposal + delta specs + design if needed + `tasks.md`); do not edit the baseline directly for features — archive merges deltas into it.
+- Validation: `openspec validate --specs` and `openspec validate <change>` before archive.
+- Follow-up debt (separate change, not here): this `AGENTS.md` (381 lines) carries completed checklists — slim to a ~120-line operational card and move checklists to GitHub Issues. Preserve the managed `BEGIN/END:nextjs-agent-rules` block above verbatim in any case.

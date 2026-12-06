@@ -1,0 +1,38 @@
+schema: spec-driven
+
+context: |
+  Project: kingdom-life-ui (Kingdom Life Church / GKKD-C Satelit Ciledug public profile website, brownfield, template-derived).
+  Stack: Next.js 16.3.5 (App Router) + React 19.3 + TypeScript + Tailwind CSS v4 (CSS-first, @theme tokens in src/app/globals.css) + shadcn/ui (Radix) in src/components/ui.
+  Presentation: Stitch-derived page components in src/components/kingdom-life/ (KingdomHeader/KingdomFooter, StitchCleanParallax home, StitchCommunityPage, StitchDailyPage, StitchEventsPage, StitchProfilePage) + React Bits animated components in src/components/react-bits/ (CountUp, ShinyText, SplitText, SpotlightCard). Adapt designs into these components; do not ship raw Stitch markup as pages.
+  Product surface: public marketing routes under src/app/(marketing)/ — home `/` (parallax landing with dynamic metadata by ?sesi= / ?komunitas=), /profil, /komunitas, /renungan, /events, /about, /blog, /contact, /faq, /gallery, /portfolio, /schedule, /team. Header nav: Home, About Us (/profil), Community, Renungan, Events, Jadwal Ibadah (/#jadwal-ibadah), Doa & Konseling (/#prayer-support).
+  Template substrate (present in code, NOT the public product surface): (auth)/ routes, (dashboard)/, dashboard-v2, features/{auth,finance,products,examples,home}, (marketing)/examples/*. Treat as template residue; removal is a separate change, never silently enshrine demo pages as requirements.
+  i18n: next-intl wired (src/i18n/, messages en + id). Fonts: Geist via next/font in root layout.
+  Package manager: bun only (bun.lock; husky + lint-staged). Scripts: dev/build/start/lint/test/test:coverage.
+  API (template substrate): browser uses relative /api; next.config.ts rewrites /api/:path* -> ${API_PROXY_TARGET}/:path* (prefix stripped — note: differs from ums-fe which preserves it). NEXT_PUBLIC_API_URL must be "" for browser/prod builds (CI does this); NEXT_PUBLIC_DUMMY_MODE mocks auth in dev only, empty in production.
+  Verification (CI .github/workflows/ci.yml): bun install --frozen-lockfile, bun run lint, bunx tsc --noEmit, bun run test (Vitest, 3 files in src/__tests__), bun run build. NOTE: AGENTS.md claim "No test framework is configured" is stale — Vitest exists.
+  Delivery: output:"standalone" (.next/standalone/server.js, non-root nextjs runner). Compose/Dockerfile contain template leftovers (container_name my-nextjs-template, host port mapping, host.docker.internal proxy default) — real deployed ports/hosts must be verified on the host, never copied from compose/.env.example.
+  Constraints: Next.js 16 — read bundled docs in node_modules/next/dist/docs/ before Next-specific code; preserve the managed BEGIN/END nextjs-agent-rules block in AGENTS.md verbatim. Known debt: AGENTS.md is 381 lines with completed checklists (target ~120-line operational card; move checklists to GitHub Issues in a follow-up change — not this one). Package name still my-nextjs-template; README still create-next-app template. Work in Indonesian/English per surrounding content (public copy mostly Indonesian).
+
+rules:
+  proposal:
+    - State what is out of scope and any visitor-visible behavior change.
+    - Distinguish product surface (marketing/kingdom-life) from template residue.
+  specs:
+    - Write behavior-first requirements (visitor-observable outcomes), not component internals.
+    - Each requirement MUST include at least one #### Scenario: with WHEN/THEN.
+    - Use ADDED/MODIFIED/REMOVED delta sections only for actual changes.
+  design:
+    - Include concrete file paths (src/components/kingdom-life/, src/app/(marketing)/, src/i18n/) and verification steps.
+    - Call out Stitch->component adaptation and React Bits usage explicitly.
+  tasks:
+    - Use numbered checkbox tasks grouped by area (e.g. 1.x, 2.x).
+    - Include a verification task running lint, tsc --noEmit, test, and build.
+
+operations:
+  apply:
+    guidance:
+      - Do not start coding before the change proposal/spec/tasks are reviewed and approved.
+      - Implement only tasks in tasks.md; mark checkboxes as work completes.
+  archive:
+    guidance:
+      - Verify acceptance criteria before archiving; summarize outcome and any follow-ups.
