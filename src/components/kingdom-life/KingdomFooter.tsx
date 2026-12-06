@@ -4,6 +4,8 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { FOOTER_RESOURCES, PRIMARY_NAV } from './navigation';
+
 export function KingdomFooter() {
   return (
     <footer className="w-full bg-[#08090c] text-white/70 py-16 px-6 lg:px-12 text-xs border-t border-white/10 mt-auto">
@@ -40,59 +42,33 @@ export function KingdomFooter() {
             </p>
           </div>
 
-          {/* Col 2: Navigation Links */}
+          {/* Col 2: Navigation Links — mirrors PRIMARY_NAV (single source) */}
           <div className="space-y-3">
-            <span className="text-[11px] uppercase font-bold tracking-widest text-white block">NAVIGASI</span>
+            <span className="text-[11px] uppercase font-bold tracking-widest text-white block">NAVIGATION</span>
             <ul className="space-y-2 text-xs">
-              <li>
-                <Link className="hover:text-white transition-colors" href="/">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link className="hover:text-white transition-colors" href="/profil">
-                  About Us &amp; Our Story
-                </Link>
-              </li>
-              <li>
-                <Link className="hover:text-white transition-colors" href="/komunitas">
-                  Community &amp; Connect Groups
-                </Link>
-              </li>
-              <li>
-                <Link className="hover:text-white transition-colors" href="/renungan">
-                  Renungan Harian &amp; Manna Firman
-                </Link>
-              </li>
-              <li>
-                <Link className="hover:text-white transition-colors" href="/events">
-                  Events &amp; Konferensi
-                </Link>
-              </li>
+              {PRIMARY_NAV.map((link) => (
+                <li key={link.href}>
+                  <Link className="hover:text-white transition-colors" href={link.href}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Col 3: Church Resources */}
           <div className="space-y-3">
             <span className="text-[11px] uppercase font-bold tracking-widest text-white block">
-              PELAYANAN &amp; DOA
+              MINISTRY &amp; PRAYER
             </span>
             <ul className="space-y-2 text-xs">
-              <li>
-                <Link className="hover:text-white transition-colors" href="/#jadwal-ibadah">
-                  Jadwal Ibadah Minggu
-                </Link>
-              </li>
-              <li>
-                <Link className="hover:text-white transition-colors" href="/#pemuridan">
-                  Discipleship Pathway
-                </Link>
-              </li>
-              <li>
-                <Link className="hover:text-white transition-colors" href="/#prayer-support">
-                  Permohonan Doa &amp; Konseling
-                </Link>
-              </li>
+              {FOOTER_RESOURCES.map((link) => (
+                <li key={link.href}>
+                  <Link className="hover:text-white transition-colors" href={link.href}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
               <li>
                 <a
                   className="hover:text-white transition-colors flex items-center gap-1.5 text-emerald-400 font-semibold"
@@ -109,7 +85,7 @@ export function KingdomFooter() {
           {/* Col 4: Privacy & Legal */}
           <div className="space-y-3">
             <span className="text-[11px] uppercase font-bold tracking-widest text-white block">
-              LEGAL &amp; PRIVASI
+              LEGAL &amp; PRIVACY
             </span>
             <ul className="space-y-2 text-xs">
               <li>
