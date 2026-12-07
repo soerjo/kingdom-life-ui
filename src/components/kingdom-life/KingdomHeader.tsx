@@ -1,22 +1,15 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { PRIMARY_NAV } from './navigation';
+
 export function KingdomHeader() {
   const pathname = usePathname();
-
-  const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/profil', label: 'About Us' },
-    { href: '/komunitas', label: 'Community' },
-    { href: '/renungan', label: 'Renungan' },
-    { href: '/events', label: 'Events' },
-    { href: '/#jadwal-ibadah', label: 'Jadwal Ibadah' },
-    { href: '/#prayer-support', label: 'Doa & Konseling' },
-  ];
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-black/70 backdrop-blur-lg border-b border-white/10 transition-all duration-300">
@@ -40,9 +33,9 @@ export function KingdomHeader() {
           </div>
         </Link>
 
-        {/* Navigation Links */}
-        <nav className="flex items-center gap-6 md:gap-8 overflow-x-auto no-scrollbar py-2">
-          {navLinks.map((link) => {
+        {/* Navigation Links (desktop) */}
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8 py-2">
+          {PRIMARY_NAV.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
@@ -57,7 +50,39 @@ export function KingdomHeader() {
             );
           })}
         </nav>
+
+        {/* Mobile menu toggle */}
+        <button
+          type="button"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-white hover:bg-white/10 transition-colors"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span className="material-symbols-outlined text-[24px]">{menuOpen ? 'close' : 'menu'}</span>
+        </button>
       </div>
+
+      {/* Mobile navigation panel — same PRIMARY_NAV source as desktop */}
+      {menuOpen ? (
+        <nav className="md:hidden border-t border-white/10 bg-black/90 backdrop-blur-lg px-6 py-4 flex flex-col gap-4">
+          {PRIMARY_NAV.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                className={`text-[13px] uppercase font-bold tracking-wider transition-colors ${
+                  isActive ? 'text-amber-400 font-extrabold' : 'text-white/70 hover:text-white'
+                }`}
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+      ) : null}
     </header>
   );
 }

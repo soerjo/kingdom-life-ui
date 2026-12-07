@@ -1,13 +1,13 @@
-import UserSchedule03 from '@/components/shadcn-studio/blocks/user-schedule-03/user-schedule-03';
+import type { Metadata } from 'next';
 
-const WidgetCardPreview = () => {
-  return (
-    <div className="py-8 sm:py-16 lg:py-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <UserSchedule03 />
-      </div>
-    </div>
-  );
+import { StitchSchedulePage } from '@/components/kingdom-life/StitchSchedulePage';
+
+export const metadata: Metadata = {
+  title: 'Worship Schedule | Kingdom Life Church',
+  description:
+    'Informasi jadwal ibadah hari Minggu onsite maupun online streaming di GKKD-C Satelit Ciledug — Ibadah Umum, Sekolah Minggu, dan Way-Ex.',
 };
 
-export default WidgetCardPreview;
+export default function SchedulePage() {
+  return <StitchSchedulePage />;
+}
